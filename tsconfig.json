@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    "target": "ES2017",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
@@ -12,22 +13,30 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
+    // Next.js 15 declares no `*.css` module: TypeScript 6 would reject the
+    // `import '../globals.css'` of the layout
+    "noUncheckedSideEffectImports": false,
     "plugins": [
       {
         "name": "next"
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
-    },
-    "target": "ES2017"
+      "@/*": ["./*"]
+    }
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
     ".next/types/**/*.ts",
-    ".intlayer/types/**/*.ts"
+    "**/*.mts",
+    ".intlayer/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules",
+    // Next.js 15 webpack emits a nested `declare global` (TS1038) for
+    // [locale]/layout even with experimental.rootParams disabled.
+    ".next/types/server.d.ts"
+  ]
 }

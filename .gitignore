@@ -48,3 +48,11 @@ next-env.d.ts
 package-lock.json
 pnpm-lock.yaml
 bun.lock
+
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+.env*
