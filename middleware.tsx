@@ -1,5 +1,5 @@
-// `.tsx` on purpose: Vercel deploys a root `middleware.ts` on its own, next to
-// the container that already runs it (`Dockerfile.vercel`), and the build fails.
+// `.tsx` on purpose: some hosts deploy a root `middleware.ts` on its own, next
+// to the container that already runs it (`Dockerfile`).
 
 import { intlayerMiddleware } from 'next-intlayer/middleware';
 
