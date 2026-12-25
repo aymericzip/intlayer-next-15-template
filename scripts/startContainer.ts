@@ -9,7 +9,6 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { connect } from 'node:net';
 import { delimiter, join } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
-import { pathToFileURL } from 'node:url';
 
 const PUBLIC_PORT = Number(process.env.PORT ?? 80);
 const APPLICATION_PORT = 4173;
@@ -130,7 +129,6 @@ process.once('SIGINT', () => stop(0));
 await writeClientId();
 start(APPLICATION_COMMAND, {
   PORT: String(APPLICATION_PORT),
-  NODE_OPTIONS: `${process.env.NODE_OPTIONS ?? ''} --import=${pathToFileURL(join(import.meta.dirname, 'hideMiddlewareHeader.mjs'))}`,
   // Where the app server reads the live content of the pages it renders
   INTLAYER_LIVE_SYNC_URL: `http://127.0.0.1:${PUBLIC_PORT}`,
 });
