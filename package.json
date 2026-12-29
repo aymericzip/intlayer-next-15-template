@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "build": "next build",
+    "build:static": "npm run build && node scripts/exportStaticSite.mjs --copy .next/static:_next/static --file /apple-icon.png --file /favicon.ico --file /icon.svg -- next start",
     "build:turbo": "next build --turbopack",
     "db:push": "bun db/push.ts",
     "db:seed": "bun db/seed.ts",
